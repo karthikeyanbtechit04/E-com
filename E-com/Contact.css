@@ -1,0 +1,181 @@
+/* Contact Page Premium Dark-Theme Styles */
+
+.contact-page {
+    background: url("./Image/contact\ image.jpg");
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+
+.contact-box {
+    max-width: 100%;
+    padding: 40px 40px;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-muted);
+}
+
+.contact-contect-box {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding: 0 20px;
+    gap: 60px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.contact-left-box {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 0;
+}
+
+.contact-left-frist {
+    width: 100%;
+    height: auto;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    padding: 24px 30px;
+    border-radius: 12px;
+    gap: 24px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-muted);
+    border-left: 5px solid var(--accent-orange);
+    border-right: 5px solid var(--accent-orange);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-left-frist:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-orange);
+    box-shadow: 0 8px 24px rgba(251, 133, 0, 0.15);
+}
+
+.contact-left-frist img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: sepia(1) saturate(5) hue-rotate(330deg); /* Glowing neon orange/red */
+}
+
+.contact-left-frist div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-left-frist div h5 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.contact-left-frist div p {
+    color: var(--text-secondary);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.contact-left-inside-two {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.contact-left-two {
+    flex: 1;
+    height: auto;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    padding: 24px 20px;
+    border-radius: 12px;
+    gap: 20px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-muted);
+    border-left: 5px solid var(--accent-red);
+    border-right: 5px solid var(--accent-red);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-left-two:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-red);
+    box-shadow: 0 8px 24px rgba(255, 42, 84, 0.15);
+}
+
+.contact-left-two img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: sepia(1) saturate(5) hue-rotate(310deg); /* Glowing neon red/pink */
+}
+
+.contact-left-two div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-left-two div h5 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.contact-left-two div p {
+    color: var(--text-secondary);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.contact-right-box {
+    flex: 0.9;
+    width: 100%;
+}
+
+.contact-right-box img {
+    object-fit: cover;
+    width: 100%;
+    border-radius: 12px;
+    height: 410px;
+    border: 1px solid var(--border-muted);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-smooth);
+}
+
+.contact-right-box img:hover {
+    border-color: var(--accent-red);
+    box-shadow: 0 12px 30px rgba(255, 42, 84, 0.2), var(--shadow-glow);
+}
+
+/* Tablet & Mobile Responsiveness */
+@media screen and (max-width: 992px) {
+    .contact-contect-box {
+        flex-direction: column;
+        gap: 40px;
+        padding: 0;
+    }
+    
+    .contact-left-inside-two {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .contact-right-box img {
+        height: 300px;
+    }
+}

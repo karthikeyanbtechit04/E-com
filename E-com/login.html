@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVM Cracker - Login / Register</title>
+    <link rel="stylesheet" href="Login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Protest+Strike&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // If already logged in, redirect to index.html directly
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+
+<body>
+    <div class="blur-overlay"></div>
+    <div class="auth-container">
+        <!-- Logo Header -->
+        <div class="auth-logo">
+            <img src="./Image/logo.jpg" alt="SVM Cracker Logo">
+            <h2>SVM Cracker</h2>
+            <p>Premium Fireworks Store</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Alert Notification Box -->
+        <div id="alert-error" class="alert-box alert-error"></div>
+        <div id="alert-success" class="alert-box alert-success"></div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form active">
+            <form id="login-form-el" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="login-email-input">Email ID</label>
+                    <input type="email" id="login-email-input" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password-input">Password</label>
+                    <input type="password" id="login-password-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="auth-form">
+            <form id="register-form-el" onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label for="reg-name">Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="tel" id="reg-phone" placeholder="Enter 10-digit mobile number" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email ID</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email address" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password (min 6 characters)" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            // Hide banners
+            document.getElementById("alert-error").style.display = "none";
+            document.getElementById("alert-success").style.display = "none";
+
+            const tabs = document.querySelectorAll(".tab-btn");
+            const forms = document.querySelectorAll(".auth-form");
+
+            tabs.forEach(t => t.classList.remove("active"));
+            forms.forEach(f => f.classList.remove("active"));
+
+            if (tab === 'login') {
+                tabs[0].classList.add("active");
+                document.getElementById("login-form").classList.add("active");
+            } else {
+                tabs[1].classList.add("active");
+                document.getElementById("register-form").classList.add("active");
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("reg-name").value.trim();
+            const phone = document.getElementById("reg-phone").value.trim();
+            const email = document.getElementById("reg-email").value.trim().toLowerCase();
+            const password = document.getElementById("reg-password").value;
+
+            const errBox = document.getElementById("alert-error");
+            const succBox = document.getElementById("alert-success");
+
+            errBox.style.display = "none";
+            succBox.style.display = "none";
+
+            if (!name || !phone || !email || !password) {
+                errBox.innerText = "Please fill in all fields.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Phone validation: exactly 10 digits
+            const phoneRegex = /^\d{10}$/;
+            if (!phoneRegex.test(phone)) {
+                errBox.innerText = "Phone number must be exactly 10 digits.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errBox.innerText = "Please enter a valid email address.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Password length validation
+            if (password.length < 6) {
+                errBox.innerText = "Password must be at least 6 characters.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Retrieve registered users list
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Duplicate email check
+            if (users.some(u => u.email === email)) {
+                errBox.innerText = "Email ID already registered. Please login or try another.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Save user info
+            users.push({ name, phone, email, password });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            succBox.innerText = "Successfully registered! Switching to Login...";
+            succBox.style.display = "block";
+
+            document.getElementById("register-form-el").reset();
+
+            setTimeout(() => {
+                switchTab('login');
+            }, 1500);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("login-email-input").value.trim().toLowerCase();
+            const password = document.getElementById("login-password-input").value;
+
+            const errBox = document.getElementById("alert-error");
+            const succBox = document.getElementById("alert-success");
+
+            errBox.style.display = "none";
+            succBox.style.display = "none";
+
+            if (!email || !password) {
+                errBox.innerText = "Please enter your email and password.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Retrieve users
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Verify credentials
+            const user = users.find(u => u.email === email && u.password === password);
+            if (!user) {
+                errBox.innerText = "Invalid Email ID or Password.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            // Set login flags
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("currentUser", JSON.stringify(user));
+
+            succBox.innerText = "Login successful! Redirecting to SVM Crackers Store...";
+            succBox.style.display = "block";
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

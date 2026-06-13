@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>SVM Cracker</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="Safty.css">
+    <link rel="stylesheet" href="Phone_home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Protest+Strike&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Protest+Strike&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Protest+Strike&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+      <div class="Nav-hidden"></div>
+    <nav>
+        <div class="nav-left">
+            <img src="./Image/logo.jpg" alt="">
+            <h3>SVM Cracker</h3>
+        </div>
+        <div class="nav-center">
+            <input type="search" onclick="goto_page()" placeholder="Search" name="" id="">
+            <img src="" alt="">
+        </div>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li> <a href="About.html">About Us</a></li>
+            <li><a href="Safty.html" class="active">Safty Tips</a></li>
+            <li><a href="Contact.html">Contant Us</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="Viewproduct.html"><img src="./Image/shopping_cart_60dp_1F1F1F_FILL0_wght700_GRAD0_opsz48.svg" alt=""></a> 
+            <img class="account-logo" src="./Image/account_circle_88dp_000000_FILL0_wght700_GRAD200_opsz48.svg" alt="">
+            <a href="#" onclick="logoutUser()" class="logout-icon-btn" title="Logout">
+                <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="currentColor">
+                    <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/>
+                </svg>
+            </a>
+            <img class="mobile-menu-icon" src="https://img.icons8.com/ios-filled/50/000000/menu--v6.png" alt="Menu" onclick="document.getElementById('mobile-menu-overlay').style.display='flex'">
+        </div>
+    </nav>
+
+    <!-- Home page -->
+ 
+    <div class="home-page safty-page">
+        <div class="animation-black-box"></div>
+        <div class="home-content-box">
+            <h3>safety tips do must</h3>
+            <p>Burst firecrackers only in open areas under adult supervision while wearing proper safety gear. Keep water or sand nearby and never try to relight unused firecrackers.</p>
+        </div>
+        <img class="offer-image" src="./Image/offer.jpg" alt="">
+    </div>
+
+     <!-- do's & dont's page in html -->
+      <div class="safety-page-box">
+        <!-- animation -->
+         <img class="safety-page-animation" src="./Image/do page.png" alt="">
+         <img class="safety-page-animation-two" src="./Image/animation.png" alt="">
+           <div class="Categories-name-box">
+            <h3>TIPS DO’S & DONT’S</h3>
+            <p class="safety-para">There are certain Dos & Don’ts to follow while purchasing, bursting and storing crackT.he precautions while bursting crackers. A little negligence, ignorance and carelessness can cause a fatal injury.</p>
+        </div>
+        <div class="safety-content-box">
+               <div class="do-box">
+                     <div class="do-head">Do's</div>
+                     <div class="do-content-box">
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6>Follow Instructions</h6>
+                            <p>Display fireworks as instructions mentioned on the pack.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6>Outdoor Use Only</h6>
+                            <p>Use fireworks only outdoor.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6>Keep Safe Distance</h6>
+                            <p>Light only one firework at a time, by one person.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6> Follow Safety Tips</h6>
+                            <p>Always follow the safety tips marked on the fireworks.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6> Use Agarbatti</h6>
+                            <p>Use an agarbatti to ignite the fireworks.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do image.svg" alt="">
+                            <h6>Emergency Water</h6>
+                            <p>Keep two buckets of water handy. In the event of fire or any mishap.</p>
+                        </div>
+                     </div>
+               </div>
+               <div class="do-not-box">
+                       <div class="donot-head">Dont's</div>
+                         <div class="do-not-content-box">
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6>Don’t make tricks</h6>
+                            <p>Never make your own fireworks.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6> Don’t relight</h6>
+                            <p>Never try to re-light or pick up fireworks that have not ignited fully..</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6> Don’t carry it</h6>
+                            <p>Never carry fireworks in your pockets.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6> Do not use Glass / Metal</h6>
+                            <p>Never shoot fireworks in metal or glass containers.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6> Don’t wear loose clothes</h6>
+                            <p>Do not wear loose clothing while using fireworks.</p>
+                        </div>
+                        <div>
+                            <img src="./Image/do not image.svg" alt="">
+                            <h6> Don’t place near candles</h6>
+                            <p>Don’t store firecrackers near burning candles or lamps.</p>
+                        </div>
+            
+                     </div>
+               </div>
+        </div>
+      </div>
+        <!-- Benift page of html -->
+    <div class="Benift-page">
+        <div class="Categories-name-box">
+            <h3>BENIFIT</h3>
+        </div>
+        <div class="Benift-image-box">
+            <div>
+                <img src="./Image/safety.png" alt="">
+            </div>
+            <div>
+                <img src="./Image/timelydelivery.png" alt="">
+            </div>
+            <div>
+                <img src="./Image/qualityassured.png" alt="">
+            </div>
+        </div>
+    </div>
+    <!-- Last page of html -->
+    <div class="last-menu-box">
+        <div class="animation-last-black-box"></div>
+        <div class="last-page-box">
+            <div class="last-left">
+                <h3>SVG CRACKER SHOP</h3>
+                <div class="address-box">
+                    <p>#2/553-D, Sivakasi Main Road,</p>
+                    <p>Mettamalai Village, Sattur Taluk,</p>
+                    <p>Sattur – 626 203</p>
+                    <p>+91 95855 20412,</p>
+                    <p>+91 95855 20410,</p>
+                    <p>+91 95855 20400</p>
+                    <p>pyrobazaar2020@gmail.com</p>
+                </div>
+            </div>
+            <div class="last-center">
+                <h3>QUICKLINKS</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="About.html">About Us</a></li>
+                    <li><a href="Safty.html">Safety Tips</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="last-right">
+                <h3>Signup for Our Great Offers!</h3>
+                <div>
+                    <input type="email" placeholder="Email ID" name="" id="">
+                    <button><img src="./Image/arrow.svg" alt=""></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+         <!-- Address page in html -->
+       <div class="address-box-user" id="one">
+        <div class="address-top">
+            <p>SVM Crekcer</p>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="#" onclick="logoutUser()" title="Logout" style="color: var(--accent-red); display: flex; align-items: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="currentColor">
+                        <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/>
+                    </svg>
+                </a>
+                <img class="close" src="./Image/close.svg" alt="">
+            </div>
+        </div>
+             <div class="addrese-tittle">
+            <h3>Your Address</h3>
+           </div>
+           <hr>
+           <div class="total-product">
+              <p>Total Product</p>
+              <p>0</p>
+           </div>
+           <div class="amonut-product">
+              <p>Total Amonut </p>
+              <p>0</p>
+           </div>
+           
+          <div class="user-details-box">
+            <form action="">
+            <input type="text" placeholder="Your Name" name="" id="">
+            <input type="text" placeholder="Email ID" name="" id="">
+            <input type="text" placeholder="Phone Number" name="" id="">
+            <input type="text" placeholder="Phone Number 2" name="" id="">
+            <input type="text" placeholder="Address" name="" id="addrees-input">
+            <button>Confrom Order</button>
+            </form>
+          </div>
+       </div>
+
+    <!-- Mobile Menu Overlay modal -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay">
+        <div class="mobile-menu-content">
+            <img class="mobile-menu-close" src="https://img.icons8.com/ios-filled/50/d90429/multiply.png" alt="Close" onclick="document.getElementById('mobile-menu-overlay').style.display='none'">
+            <h3>Menu</h3>
+            <div class="mobile-menu-grid">
+                <a href="index.html" class="mobile-menu-item">
+                    <svg class="mobile-menu-svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="About.html" class="mobile-menu-item">
+                    <svg class="mobile-menu-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>About</span>
+                </a>
+                <a href="Safty.html" class="mobile-menu-item active">
+                    <svg class="mobile-menu-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l5.59-5.59L17 9l-7 7z"/></svg>
+                    <span>Safety</span>
+                </a>
+                <a href="Contact.html" class="mobile-menu-item">
+                    <svg class="mobile-menu-svg" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a.96.96 0 0 0 .25-1.02c-.36-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.72 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                    <span>Contact</span>
+                </a>
+                <a href="#" onclick="logoutUser()" class="mobile-menu-item">
+                    <svg class="mobile-menu-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+ <script src="Script.js"></script>
+    </body>
+           
+</html>

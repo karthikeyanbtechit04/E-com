@@ -1,0 +1,227 @@
+/* View Product / Cart Table Premium Dark-Theme Styles */
+
+.view-product-box {
+    min-height: calc(100vh - 55px);
+    padding: 40px 40px;
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid var(--border-muted);
+}
+
+.view-product-box h3 {
+    font-family: "Protest Strike", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    display: inline-block;
+    padding-bottom: 4px;
+    border-bottom: 3px solid var(--accent-red);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+table {
+    width: 90%;
+    max-width: 1200px;
+    border-collapse: collapse;
+    margin: 15px auto 24px auto;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-muted);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+/* Rounded corners for the table wrapper */
+table thead {
+    background-color: var(--bg-tertiary);
+    border-bottom: 2px solid var(--border-muted);
+}
+
+tr, th, td {
+    padding: 6px 18px;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    font-size: 0.85rem;
+    border: none;
+}
+
+th {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+}
+
+td {
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-muted);
+}
+
+tbody tr:hover td {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* Highlight the total row */
+table tbody + tr,
+table tr:last-child {
+    background-color: rgba(0, 0, 0, 0.015);
+    border-top: 2px solid var(--border-muted);
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+.total-amonut {
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    font-size: 1rem;
+}
+
+#total-amonut {
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+
+#Final_order {
+    width: auto;
+    min-width: 180px;
+    padding: 10px 32px;
+    background: linear-gradient(135deg, var(--accent-red), #e0123c);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    align-self: flex-end;
+    margin-right: 5%;
+    font-family: "Poppins", sans-serif;
+    cursor: pointer;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(255, 42, 84, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 24px;
+}
+
+#Final_order:hover {
+    background: linear-gradient(135deg, #ff4c70, var(--accent-red));
+    box-shadow: 0 6px 18px rgba(255, 42, 84, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Responsiveness for small screens */
+@media screen and (max-width: 768px) {
+    .view-product-box {
+        padding: 20px 8px;
+    }
+    
+    .view-product-box h3 {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+    }
+    
+    table {
+        width: 100%;
+    }
+    
+    tr, th, td {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    #total-amonut {
+        font-size: 1rem;
+    }
+    
+    #Final_order {
+        min-width: 120px;
+        padding: 8px 24px;
+        font-size: 0.78rem;
+        margin-top: 8px;
+        margin-right: 8px;
+    }
+}
+
+/* Align button to right side of centered table on wider resolutions */
+@media screen and (min-width: 1333px) {
+    #Final_order {
+        margin-right: calc((100% - 1200px) / 2);
+        margin-left: 0;
+    }
+}
+
+/* Premium Remove Button Styling */
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85);
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.25s ease,
+                color 0.25s ease;
+    padding: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    outline: none;
+}
+
+.remove-btn:hover {
+    background-color: rgba(219, 4, 41, 0.08);
+    color: #ff3355;
+    transform: scale(1.1);
+}
+
+.remove-btn:active {
+    transform: scale(0.95);
+}
+
+/* Show the remove button when the table row is hovered */
+tbody tr:hover .remove-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* Premium micro-animation for the cart row removal */
+@keyframes fadeOutRow {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+        height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+.cart-row-removing {
+    animation: fadeOutRow 0.25s forwards cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
